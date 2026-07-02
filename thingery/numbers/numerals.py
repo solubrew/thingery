@@ -51,8 +51,9 @@ def calcArabicNumerals(input_):
 
 def calcExtendedRomanNumerals(input_):
     """Calculate the Extended Roman Numeral Symbol from Arabic Numeral"""
+    #logma.caller()
     numerals = kahndor.Instruct(pxcfg).select("extended_roman_numerals").dikt
-    logma.info(f"Numerals: {numerals}")
+    #logma.info(f"Numerals: {numerals}")
     keys = [int(x) for x in numerals.keys()]
     keys.sort()
     ern = ""
