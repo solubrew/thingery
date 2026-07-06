@@ -3,87 +3,208 @@
 ---
 <(META)>:
 	docid:
-	name:
+	name: Thingery Materials
 	description: >
-	version: 0.0.0.0.0.0
+		Complete materials database - metals, alloys, polymers, ceramics, semiconductors
+		Data loaded from materials.yaml for easy updates.
+	version: 0.1.0.0.0
 	authority: filesystem
 	security: seclvl2
 	<(WT)>: -32
 """
 # -*- coding: utf-8 -*
-# ======================================Standard Library Modules======================================================||
-from os.path import abspath, dirname, join
-import datetime as dt
-from dataclasses import dataclass, field
-from enum import Enum
+from typing import Any, Dict, List, Optional
 
-# ======================================3rd Party Library Modules=====================================================||
-
-# ======================================Solutions Brewer Library Modules==============================================||
-from condor import condor
-from ogma.logma import Logma
-
-# ====================================================================================================================||
-here = join(dirname(__file__), "")  # ||
-log = True
-logma = Logma(__name__)
-
-# ====================================================================================================================||
-pxcfg = join(here, "../_data_", ".yaml")
+from thingery._loader import load_yaml
+from thingery.models import Material, MaterialCategory
 
 
-class CoatingType(Enum):
-    PLASTIC = "plastic"
-    RUBBER = "rubber"
-    POLYESTER = "polyester"
-    INK = "ink"
-    PAINT = "paint"
-    METAL = "metal"
-    UNKNOWN = "unknown"
+# ============================================================================
+# Data Loading
+# ============================================================================
 
 
-class FinishType(Enum):
-    GALVANIZED = "galvanized"
-    STAINLESS = "stainless"
-    BLACK = "black"
-    COATED = "coated"
-    ZINC = "zinc"
-    BRASS = "brass"
-    CHROME = "chrome"
-    UNKNOWN = "unknown"
+def _load_materials() -> Dict[str, List[Dict]]:
+    """Load all materials from YAML."""
+    data = load_yaml('materials.yaml')
+    return data.get('materials', {})
 
 
-class MaterialDensity(Enum):
-    """"""
-
-    STEEL = 7.85
-    STAINLESS_STEEL = 8.0
-    BRASS = 8.5
-    ALUMINUM = 2.7
-    PLASTIC = 1.2
-    UNKNOWN = 1
+# ============================================================================
+# Material Access Functions
+# ============================================================================
 
 
-class MaterialType(Enum):
-    STEEL = "steel"
-    STAINLESS_STEEL = "stainless_steel"
-    BRASS = "brass"
-    ALUMINUM = "aluminum"
-    PLASTIC = "plastic"
-    UNKNOWN = "unknown"
+def get_material(name: str) -> Optional[Dict[str, Any]]:
+    """
+    Get a material by name (case-insensitive).
+    
+    Args:
+        name: Material name to search for
+        
+    Returns:
+        Material dictionary or None if not found
+    """
+    materials_data = _load_materials()
+    name_lower = name.lower()
+    
+    for category, items in materials_data.items():
+        for material in items:
+            if material.get('name', '').lower() == name_lower:
+                return material
+    
+    return None
 
 
-class Material(object):
-    """"""
-
-    def __init__(self, name: str, finish: FinishType, density: float, type: MaterialType):
-        self.name = name
-        self.finish = finish
-        self.density = density
-        self.type = type
-        self.coatings = []
+def get_material_or_raise(name: str) -> Dict[str, Any]:
+    """Get material by name or raise KeyError."""
+    material = get_material(name)
+    if material is None:
+        raise KeyError(f"Material not found: {name}")
+    return material
 
 
-# ====================================================================================================================||
+def list_materials(category: Optional[str] = None) -> List[Dict[str, Any]]:
+    """
+    List all materials, optionally filtered by category.
+    
+    Args:
+        category: Optional category filter (metal, alloy, polymer, etc.)
+        
+    Returns:
+        List of material dictionaries
+    """
+    materials_data = _load_materials()
+    
+    if category is None:
+        # Return all materials
+        all_materials = []
+        for items in materials_data.values():
+            all_materials.extend(items)
+        return all_materials
+    
+    category = category.lower()
+    return materials_data.get(category, [])
 
-# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
+
+def list_categories() -> List[str]:
+    """List all material categories."""
+    materials_data = _load_materials()
+    return list(materials_data.keys())
+
+
+def get_materials_by_property(property_name: str, value: Any) -> List[Dict[str, Any]]:
+    """
+    Find materials by a specific property value.
+    
+    Args:
+        property_name: Name of the property to search
+        value: Value to match
+        
+    Returns:
+        List of matching materials
+    """
+    all_materials = list_materials()
+    results = []
+    
+    for material in all_materials:
+        props = material.get('properties', {})
+        if material.get(property_name) == value or props.get(property_name) == value:
+            results.append(material)
+    
+    return results
+
+
+def search_materials(query: str) -> List[Dict[str, Any]]:
+    """
+    Search materials by name or formula.
+    
+    Args:
+        query: Search query (case-insensitive)
+        
+    Returns:
+        List of matching materials
+    """
+    all_materials = list_materials()
+    query_lower = query.lower()
+    results = []
+    
+    for material in all_materials:
+        name = material.get('name', '').lower()
+        formula = material.get('formula', '').lower()
+        
+        if query_lower in name or query_lower in formula:
+            results.append(material)
+    
+    return results
+
+
+# ============================================================================
+# Dataclass Factory Functions (for backward compatibility)
+# ============================================================================
+
+
+def create_material_dataclass(data: Dict[str, Any]) -> Material:
+    """Create a Material dataclass from YAML data."""
+    return Material(
+        name=data.get('name', ''),
+        formula=data.get('formula'),
+        category=data.get('category', 'MATERIAL'),
+        density=data.get('density', 0.0),
+        melting_point=data.get('melting_point'),
+        boiling_point=data.get('boiling_point'),
+        hardness=data.get('hardness'),
+        tensile_strength=data.get('tensile_strength'),
+        thermal_conductivity=data.get('thermal_conductivity'),
+        electrical_resistivity=data.get('electrical_resistivity'),
+        properties=data.get('properties', {})
+    )
+
+
+# ============================================================================
+# Backward Compatibility Exports
+# ============================================================================
+
+
+# For backward compatibility, provide class-like access
+# These wrap the YAML data in dataclass form on demand
+class _MaterialProxy:
+    """Lazy-loading material proxy for backward compatibility."""
+    
+    def __init__(self, name: str):
+        self._name = name
+        self._data = None
+    
+    def _load(self):
+        if self._data is None:
+            self._data = get_material_or_raise(self._name)
+        return self._data
+    
+    def __getattr__(self, name):
+        data = self._load()
+        return data.get(name)
+    
+    def __repr__(self):
+        data = self._load()
+        return f"<Material: {data.get('name')}>"
+
+
+# Create module-level exports for backward compatibility
+def __getattr__(name):
+    """Lazy-load materials for backward compatibility."""
+    try:
+        return _MaterialProxy(name)
+    except KeyError:
+        raise AttributeError(f"Module has no attribute '{name}'")
+
+
+__all__ = [
+    'get_material',
+    'get_material_or_raise', 
+    'list_materials',
+    'list_categories',
+    'get_materials_by_property',
+    'search_materials',
+    'create_material_dataclass',
+    'Material',
+]
