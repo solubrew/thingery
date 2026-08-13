@@ -1,0 +1,83 @@
+site_name: thingery
+site_description: Physical and Chemical Data Library
+site_url: https://www.solutionsbrewer.com/thingery/
+repo_url: https://github.com/solubrew/thingery
+repo_name: solubrew/thingery
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - search.suggest
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_root_full_path: false
+            members_order: source
+            separate_signature: true
+            show_symbol_type_heading: true
+            show_symbol_type: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Overview: getting-started.md
+  - User Guide:
+      - Elements: elements.md
+      - Materials: materials.md
+      - Food: food.md
+      - Scales: scales.md
+  - API Reference:
+      - elements: api/elements.md
+      - models: api/models.md
+      - cli: api/cli.md
+  - Project:
+      - CLI: CLI.md
+      - CI/CD: CI_CD.md
+      - Changelog: CHANGES.md

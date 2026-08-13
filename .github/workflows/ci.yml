@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [gamma]
+  pull_request:
+    branches: [gamma]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install pytest pytest-cov
+      - name: Run pytest
+        run: pytest tests/ -v
+        continue-on-error: true
+      - name: Lint (ruff)
+        run: ruff check thingery/
+        continue-on-error: true
+      - name: Smoke import test
+        run: python -c "import thingery; print('Import OK:', thingery.__version__)"

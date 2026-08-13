@@ -1,57 +1,33 @@
-# Thingery Documentation
+# thingery
 
-## Overview
+thingery is a comprehensive physical and chemical reference data
+library. It bundles the periodic table (with all isotopes), material
+properties, food nutrition data, measurement scales, physical
+constants, color definitions, and standardised protocols into a single
+installable Python package.
 
-Thingery is a comprehensive physical and chemical data library providing:
+## Getting Started
 
-- **Elements** - Periodic table data
-- **Materials** - Material properties
-- **Food** - Nutritional data
-- **Scales** - Scientific scales and measurements
-- **Protocols** - Standard protocols
-- **Colors** - Color definitions
-- **Constants** - Physical constants
+See the [Quick start](getting-started.md) for installation and a
+minimal working example.
 
-## Installation
+## Reference data
 
-```bash
-pip install thingery
-```
+- [Elements](elements.md) — periodic table data with isotopes
+- [Materials](materials.md) — material properties
+- [Food](food.md) — nutritional data
+- [Scales](scales.md) — scientific scales and measurements
 
-## CLI Usage
+## API Reference
 
-```bash
-# List all elements
-thingery list-elements
+- [`thingery.elements`](api/elements.md)
+- [`thingery.models`](api/models.md)
+- [`thingery.cli`](api/cli.md)
 
-# List all materials
-thingery list-materials
+## Project
 
-# Search for something
-thingery search carbon
-
-# Get element info
-thingery element H
-
-# Get scale info
-thingery scale temperature
-```
-
-## Python Usage
-
-```python
-from thingery import elements, materials, scales
-
-# Access elements
-h = elements.ELEMENTS["H"]
-print(f"Hydrogen: {h.atomic_mass}")
-
-# Access materials
-water = materials.MATERIALS.get("Water")
-```
-
-## Testing
-
-```bash
-pytest tests/
-```
+- [Architecture & code map](ARCHITECTURE.md)
+- [CLI reference](CLI.md)
+- [CI/CD](CI_CD.md)
+- [Changelog](CHANGES.md)
+- [Contributing](CONTRIBUTING.md)
