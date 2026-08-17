@@ -1,11 +1,11 @@
-agent: seuss
+agent: m3rl1n
 analysis:
   counts:
-    files: 81
+    files: 83
     python_files: 46
     python_lines: 5475
     test_files: 1
-audit_date: '1783050003.8544347'
+audit_date: '1785192358.1384346'
 dimensions:
   base_class_duplication:
     details:
@@ -29,7 +29,7 @@ dimensions:
   ci_cd_config:
     details:
       details:
-        branch: gamma
+        branch: delta
         ci_files_found:
         - .github/workflows
         has_commits: true
@@ -80,13 +80,13 @@ dimensions:
   configuration:
     details:
       details:
-        config_exists: false
-        score: 0
-        status: fail
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        config_file: pyproject.toml
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   data_clumps:
     details:
       details:
@@ -101,14 +101,52 @@ dimensions:
   dependency_strategy:
     details:
       details:
-        issues: []
-        leverage_percent: 0
-        score: 0
-        status: fail
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        external_imports: 141
+        info: 'Hint: 25 GitVein projects available but not used: condor, eaglis, glain,
+          goalt, knightsort...'
+        internal_import_details:
+        - file: thingery/constants.py
+          module: thingery._loader
+          project: thingery
+        - file: thingery/constants.py
+          module: thingery._loader
+          project: thingery
+        - file: thingery/numbers/numerals.py
+          module: kahndor
+          project: kahndor
+        - file: thingery/elements/copper.py
+          module: thingery.models
+          project: thingery
+        - file: thingery/elements/copper.py
+          module: thingery.models
+          project: thingery
+        - file: thingery/elements/copper.py
+          module: thingery.models
+          project: thingery
+        - file: thingery/elements/copper.py
+          module: thingery.models
+          project: thingery
+        - file: thingery/elements/copper.py
+          module: thingery.models
+          project: thingery
+        - file: thingery/elements/gold.py
+          module: thingery.models
+          project: thingery
+        - file: thingery/elements/gold.py
+          module: thingery.models
+          project: thingery
+        internal_imports: 51
+        internal_projects_used:
+        - kahndor
+        - thingery
+        leverage_score: 26.56
+        score: 100
+        status: pass
+        total_imports: 192
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   documentation:
     details:
       details:
@@ -129,11 +167,29 @@ dimensions:
           - thingery/institutions/institutions.py
           rule: 'Duplicate filename: institutions.py'
           severity: medium
-        score: 90
+        score: 95
         status: pass
-      score: 90
+      score: 95
       status: pass
-    score: 90
+    score: 95
+    status: pass
+  embedded_todos:
+    details:
+      details:
+        count: 1
+        examples:
+        - file: thingery/words/english.py
+          line: 33
+          text: '# TODO create a build out of english word lists'
+        issues:
+        - dimension: embedded_todos
+          rule: Inline TODOs need tracking
+          severity: medium
+        score: 98
+        status: pass
+      score: 98
+      status: pass
+    score: 98
     status: pass
   error_handling:
     details:
@@ -161,48 +217,14 @@ dimensions:
   feature_envy:
     details:
       details:
-        feature_envy_count: 11
-        issues:
-        - fix: Move method to the class it uses most
-          items:
-          - class: Uranium
-            envy_of: DecayMode
-            file: thingery/elements/uranium.py
-            foreign_calls: 17
-            method: __init__
-            own_calls: 0
-          - class: Iron
-            envy_of: DecayMode
-            file: thingery/elements/iron.py
-            foreign_calls: 22
-            method: __init__
-            own_calls: 0
-          - class: Selenium
-            envy_of: DecayMode
-            file: thingery/elements/elements.py
-            foreign_calls: 6
-            method: __init__
-            own_calls: 0
-          - class: Krypton
-            envy_of: DecayMode
-            file: thingery/elements/elements.py
-            foreign_calls: 6
-            method: __init__
-            own_calls: 0
-          - class: Molybdenum
-            envy_of: DecayMode
-            file: thingery/elements/elements.py
-            foreign_calls: 7
-            method: __init__
-            own_calls: 0
-          rule: 'Feature envy detected: 11 methods'
-          severity: medium
-        score: 0
-        status: fail
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        feature_envy_count: 0
+        issues: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   file_sizes:
     details:
       details:
@@ -218,11 +240,11 @@ dimensions:
     details:
       details:
         details:
-          branch: gamma
+          branch: delta
           branches:
             local: []
             remote: []
-          commit_count: 27
+          commit_count: 30
           commits: []
           contributors: []
           is_repo: true
@@ -298,12 +320,12 @@ dimensions:
     details:
       details:
         issues: []
-        score: 0.0
-        status: fail
-      score: 0.0
-      status: fail
-    score: 0.0
-    status: fail
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   licenses:
     details:
       details:
@@ -321,19 +343,87 @@ dimensions:
           files_checked: All .py files in project
           pass_condition: Must have kahndor.logma import (standard logging or print()
             = fail)
-          pattern: from\s+ogma\.logma\s+import|import\s+ogma\.logma
+          pattern: from\s+kahndor\.logma\s+import|import\s+kahndor\.logma
         issues:
         - count: 11
-          fix: Replace 11 print() with kahndor.logma
-          rule: print() statements found
-          severity: critical
+          fix: Consider replacing 11 print() with logma calls
+          rule: print() statements found but kahndor.logma is also used
+          severity: low
+        print_locations:
+        - content: ''
+          file: thingery/materials/mining.py
+          line: 47
+        - content: "print(f\"\u2705 Successfully loaded {len(df):,} mining sites\"\
+            )"
+          file: thingery/materials/mining.py
+          line: 61
+        - content: "print(\"\u274C Failed to download from primary source. Trying\
+            \ backup...\")"
+          file: thingery/materials/mining.py
+          line: 63
+        - content: "print(f\"\u2705 Loaded backup dataset: {len(df):,} sites\")"
+          file: thingery/materials/mining.py
+          line: 68
+        - content: ''
+          file: thingery/materials/mining.py
+          line: 73
+        - content: print("Could not find latitude/longitude columns")
+          file: thingery/materials/mining.py
+          line: 87
+        - content: print("Available columns:", list(df.columns))
+          file: thingery/materials/mining.py
+          line: 88
+        - content: ''
+          file: thingery/materials/mining.py
+          line: 128
+        - content: ''
+          file: thingery/materials/mining.py
+          line: 134
+        - content: "print(\"\u2705 Map saved as 'world_mining_operations_map.html'\"\
+            )"
+          file: thingery/materials/mining.py
+          line: 172
+        - content: "print(\"\u2705 Cleaned data saved as 'mining_sites.geojson'\")"
+          file: thingery/materials/mining.py
+          line: 178
         print_statements: 11
-        score: 78
+        score: 89
+        status: pass
+        uses_logma: true
+      score: 89
+      status: pass
+    score: 89
+    status: pass
+  logging_coverage:
+    details:
+      details:
+        examples:
+          silent_classes:
+          - class: Institution
+            file: zz-work__ARCHIVED_20260622/institutions_archive/institutions.py
+            method_count: 5
+          unused_logma:
+          - file: thingery/materials/mining.py
+            logma_imported: true
+          - file: thingery/materials/steel.py
+            logma_imported: true
+          - file: thingery/words/names.py
+            logma_imported: true
+          - file: thingery/words/english.py
+            logma_imported: true
+          - file: thingery/food/sugar.py
+            logma_imported: true
+        issues:
+        - dimension: logging_coverage
+          rule: Add logging to silent modules/classes
+          severity: medium
+        score: 66
+        silent_classes: 1
         status: partial
-        uses_logma: false
-      score: 78
+        unused_logma_files: 11
+      score: 66
       status: partial
-    score: 78
+    score: 66
     status: partial
   long_method:
     details:
@@ -352,23 +442,15 @@ dimensions:
         checks:
           efficiency_issues: 0
           large_objects: 0
-          potential_leaks: 2
+          potential_leaks: 0
           resource_management: 0
-        issues:
-        - file: thingery/_loader.py
-          line: 98
-          message: Check singleton patterns for long-lived object references
-          type: memory_leak
-        - file: thingery/scales.py
-          line: 109
-          message: Check singleton patterns for long-lived object references
-          type: memory_leak
-        score: 80
-        status: partial
-      score: 80
-      status: partial
-    score: 80
-    status: partial
+        issues: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   message_chains:
     details:
       details:
@@ -396,14 +478,45 @@ dimensions:
     details:
       details:
         issues:
-        - rule: No CLI found
-          severity: low
-        score: 50
+        - message: Module protocols has no corresponding CLI command
+          module: protocols
+          type: no_cli
+        - message: Module _loader has no corresponding CLI command
+          module: _loader
+          type: no_cli
+        - message: Module colors has no corresponding CLI command
+          module: colors
+          type: no_cli
+        score: 55
         status: partial
-      score: 50
+      score: 55
       status: partial
-    score: 50
+    score: 55
     status: partial
+  not_implemented:
+    details:
+      details:
+        count: 0
+        examples: []
+        issues: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  note_comments:
+    details:
+      details:
+        count: 0
+        examples: []
+        issues: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   parallel_inheritance:
     details:
       details:
@@ -426,43 +539,15 @@ dimensions:
             locations:
             - zz-work__ARCHIVED_20260622/institutions_archive/institutions.py
             - thingery/models/__init__.py
-          - class: Iron
-            locations:
-            - thingery/elements/iron.py
-            - thingery/elements/elements.py
-          - class: Hydrogen
-            locations:
-            - thingery/elements/elements.py
-            - thingery/elements/hydrogen.py
-          - class: Helium
-            locations:
-            - thingery/elements/elements.py
-            - thingery/elements/helium.py
-          - class: Lithium
-            locations:
-            - thingery/elements/elements.py
-            - thingery/elements/lithium.py
-          - class: Carbon
-            locations:
-            - thingery/elements/elements.py
-            - thingery/elements/carbon.py
-          - class: Nitrogen
-            locations:
-            - thingery/elements/elements.py
-            - thingery/elements/nitrogen.py
-          - class: Oxygen
-            locations:
-            - thingery/elements/elements.py
-            - thingery/elements/oxygen.py
-          rule: 'Parallel inheritance detected: 11 classes'
+          rule: 'Parallel inheritance detected: 4 classes'
           severity: medium
-        parallel_inheritance_count: 11
-        score: 0
-        status: fail
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        parallel_inheritance_count: 4
+        score: 80
+        status: pass
+      score: 80
+      status: pass
+    score: 80
+    status: pass
   pii_secrets:
     details:
       details:
@@ -472,6 +557,36 @@ dimensions:
           score: 100
           secrets_found: 0
           status: pass
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  platform_conditionals:
+    details:
+      details:
+        details:
+          conditionals: []
+          files_with_excessive_checks: 0
+          issues: []
+          score: 100
+          status: pass
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  platform_specific_imports:
+    details:
+      details:
+        details:
+          issues: []
+          score: 100
+          status: pass
+          violation_count: 0
+          violations: []
         score: 100
         status: pass
       score: 100
@@ -489,6 +604,20 @@ dimensions:
       status: pass
     score: 100
     status: pass
+  python_version_floor:
+    details:
+      details:
+        details:
+          issues: []
+          requires_python: '>=3.10'
+          score: 100
+          status: pass
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   readme_quality:
     details:
       details:
@@ -497,25 +626,22 @@ dimensions:
           severity: medium
         - rule: 'Missing section: Quick start'
           severity: medium
-        score: 60
-        status: partial
-      score: 60
-      status: partial
-    score: 60
-    status: partial
+        score: 80
+        status: pass
+      score: 80
+      status: pass
+    score: 80
+    status: pass
   security_bandit:
     details:
       details:
-        issues:
-        - fix: 'Install bandit: pip install bandit'
-          rule: Bandit not installed
-          severity: high
-        score: 0
-        status: fail
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        issues: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   security_internal:
     details:
       details:
@@ -533,12 +659,32 @@ dimensions:
           line: 57
           pattern: requests\.get\(
           severity: 50
-        score: 0
-        status: fail
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        score: 89.5
+        status: pass
+      score: 89.5
+      status: pass
+    score: 89.5
+    status: pass
+  security_oidc:
+    details:
+      details:
+        findings: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  security_post_install:
+    details:
+      details:
+        findings: []
+        score: 100
+        status: pass
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   security_ruff:
     details:
       details:
@@ -602,15 +748,45 @@ dimensions:
       status: partial
     score: 40
     status: partial
+  todo_tracking:
+    details:
+      details:
+        files_with_todos: 1
+        issues:
+        - dimension: todo_tracking
+          rule: Embedded TODOs require resolution
+          severity: medium
+        score: 99
+        status: pass
+        total_todos: 1
+        worst_offenders:
+        - count: 1
+          file: thingery/words/english.py
+      score: 99
+      status: pass
+    score: 99
+    status: pass
   type_annotations:
     details:
       details:
         issues: []
         score: 100
         status: pass
-        total_functions: 212
+        total_functions: 207
         typed_functions: 106
-        untyped_functions: 106
+        untyped_functions: 101
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  unfinished_code:
+    details:
+      details:
+        empty_methods: 0
+        examples: []
+        issues: []
+        score: 100
+        status: pass
       score: 100
       status: pass
     score: 100
@@ -626,16 +802,44 @@ dimensions:
       status: pass
     score: 100
     status: pass
-overall_score: 70.3
+overall_score: 78.51
 project: thingery
+rubric:
+  audit_overall: 88.51
+  categories: []
+  max_points: 0
+  percentage: 0.0
+  rubric_name: 06a67e42-a6d1-7dd9-8000-ea08510a0aee
+  rubric_score: 0
+  rubric_version: '1.0'
+  score_difference: -88.51
+  total_points: 0
+  weighted_score: 0
 summary:
-  failing: 11
-  partial: 5
-  passing: 26
-  total_auditors: 9
-  total_dimensions: 42
+  failing: 4
+  partial: 3
+  passing: 46
+  tasks_created: 7
+  total_auditors: 11
+  total_dimensions: 53
+test_execution:
+  duration_seconds: 0.11513113975524902
+  project_score: 70.3
+  report_file: /mnt/iverse/SB/3_Functions/Projects/Thingery/3_Work/1_DELTA/thingery/FALCON_TEST.yaml
+  results:
+    tests_failed: 0
+    tests_passed: 0
+    tests_run: 0
+    tests_skipped: 0
+  runner: falcon
+  score_adjustment: -10
+  score_threshold: 80.0
+  should_run: true
+  status: skipped
+  status_message: -10% penalty (0 tests ran)
+  timestamp: ''
 versions:
-  project: 3c5464b
+  project: 7bf9d7c
   project_status: clean
   project_uncommitted_changes: 0
-  sasquatch: a0fd9d5
+  sasquatch: unknown
