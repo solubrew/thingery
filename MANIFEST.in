@@ -1,0 +1,25 @@
+# MANIFEST.in — controls what ships in the sdist
+# https://packaging.python.org/en/latest/discussions/setup-pros-and-cons/
+
+# Include source and docs
+recursive-include thingery *.py
+recursive-include thingery *.yaml *.yml *.json
+recursive-include docs *.md *.yml
+include README.md LICENSE pyproject.toml CHANGES.md CLI.md CI_CD.md CONTRIBUTING.md mkdocs.yml
+
+# Include tests
+recursive-include tests *.py
+
+# Exclude everything else
+global-exclude *.pyc *.pyo __pycache__/*
+prune .git
+prune dist
+prune build
+prune .egg-info
+prune .tox
+prune .venv
+prune venvs
+prune htmlcov
+prune .pytest_cache
+prune .mypy_cache
+prune .ruff_cache
