@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thingery"
-version = "0.1.0"
+version = "0.0.1.0.1.2"
 description = "Physical and Chemical Data Library"
 readme = { file = "README.md", content-type = "text/markdown" }
 license = { text = "MIT" }
 authors = [{ name = "Solu Brew", email = "solubrew@solutionsbrewer.com" }]
-requires-python = ">=3.10"
+requires-python = ">=3.8"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
